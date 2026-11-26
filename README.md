@@ -38,6 +38,23 @@ python -m pytest tests
 
 En la primera ejecución se descargan los precios con `yfinance` y se guardan en `data/spy_2010_2025.csv`; las ejecuciones siguientes leen ese archivo (`ve.load_prices(force=True)` fuerza una descarga nueva). Las salidas guardadas corresponden a datos descargados el 22 de octubre de 2026; si Yahoo recalcula los precios ajustados, las cifras pueden variar ligeramente.
 
+## Charla de 45 minutos
+
+La carpeta `charla/` contiene una presentación sobre los argumentos del artículo y el código que los aterriza:
+
+| Archivo | Contenido |
+|---|---|
+| `charla/FZ2016_charla.pptx` | 17 diapositivas: argumentos formales con figuras del código y notas del orador. |
+| `charla/charla_fz.ipynb` | Un ejemplo financiero mínimo por argumento (§1–§10). Genera `charla/figuras/`. |
+| `charla/guion.md` | Guion con tiempos, lógica de cada bloque y preguntas probables. |
+| `charla/construir_presentacion.py` | Regenera la presentación a partir de las figuras. |
+
+```bash
+cd charla
+python -m nbconvert --to notebook --execute --inplace charla_fz.ipynb
+python construir_presentacion.py
+```
+
 ## Licencia y cita
 
 El contenido de este repositorio (código, texto y figuras) se distribuye bajo la licencia [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](LICENSE). Puede usarlo, modificarlo y redistribuirlo, incluso con fines comerciales, siempre que dé crédito al autor, enlace la licencia e indique si hizo cambios.
